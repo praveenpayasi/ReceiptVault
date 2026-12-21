@@ -29,3 +29,6 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
+
+// Shared Kotlin Multiplatform code (Android + iOS + JVM)
+include(":shared:domain")
