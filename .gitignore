@@ -1,0 +1,26 @@
+# Gradle and Kotlin
+.gradle/
+.kotlin/
+build/
+local.properties
+
+# IDEs
+.idea/
+*.iml
+.fleet/
+.vscode/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Android
+captures/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# macOS
+.DS_Store
