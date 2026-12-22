@@ -32,3 +32,7 @@ dependencyResolutionManagement {
 
 // Shared Kotlin Multiplatform code (Android + iOS + JVM)
 include(":shared:domain")
+include(":shared:protocol")
+
+// Platform apps & backend
+include(":server")
