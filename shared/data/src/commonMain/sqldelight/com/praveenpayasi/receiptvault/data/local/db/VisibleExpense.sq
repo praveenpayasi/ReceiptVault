@@ -1,0 +1,21 @@
+-- Expenses the user can see, with their pending flag (outbox membership).
+CREATE VIEW visible_expense AS
+SELECT expense.*, sync_outbox.expense_id AS pending_id
+FROM expense
+LEFT JOIN sync_outbox ON sync_outbox.expense_id = expense.id
+WHERE expense.is_deleted = 0;
+
+selectVisibleById:
+SELECT * FROM visible_expense WHERE id = :id;
+
+selectBetween:
+SELECT * FROM visible_expense
+WHERE spent_on >= :from AND spent_on <= :to
+ORDER BY spent_on DESC, created_at DESC;
+
+search:
+SELECT * FROM visible_expense
+WHERE (:text = '' OR title LIKE :pattern ESCAPE '\' OR note LIKE :pattern ESCAPE '\')
+  AND (:categoryCount = 0 OR category IN :categories)
+  AND spent_on >= :from AND spent_on <= :to
+ORDER BY spent_on DESC, created_at DESC;

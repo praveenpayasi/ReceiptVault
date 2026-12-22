@@ -1,0 +1,11 @@
+-- Small typed-by-convention store for settings and sync cursors.
+CREATE TABLE key_value (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+selectValue:
+SELECT value FROM key_value WHERE key = :key;
+
+put:
+INSERT OR REPLACE INTO key_value(key, value) VALUES (:key, :value);

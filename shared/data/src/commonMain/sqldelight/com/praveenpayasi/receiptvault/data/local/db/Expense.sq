@@ -1,0 +1,89 @@
+import com.praveenpayasi.receiptvault.domain.model.Category;
+import com.praveenpayasi.receiptvault.domain.money.Currency;
+import kotlin.Boolean;
+import kotlin.time.Instant;
+import kotlinx.datetime.LocalDate;
+
+-- Local source of truth. Rows are never hard-deleted by the user: a delete is a tombstone
+-- (is_deleted = 1) that is purged only after the server acknowledged it.
+CREATE TABLE expense (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL,
+    currency TEXT AS Currency NOT NULL,
+    category TEXT AS Category NOT NULL,
+    spent_on TEXT AS LocalDate NOT NULL,
+    note TEXT,
+    receipt_file TEXT,
+    created_at INTEGER AS Instant NOT NULL,
+    updated_at INTEGER AS Instant NOT NULL,
+    updated_by TEXT NOT NULL,
+    is_deleted INTEGER AS Boolean NOT NULL DEFAULT 0,
+    -- Server version this row is based on; NULL until the server acknowledged it once.
+    server_version INTEGER,
+    -- Incremented on every local mutation; detects edits made while a push was in flight.
+    local_rev INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX expense_spent_on_idx ON expense(spent_on);
+
+-- Last state both this device and the server agreed on: the "base" of three-way merges.
+CREATE TABLE expense_base (
+    id TEXT NOT NULL PRIMARY KEY,
+    version INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    amount_minor INTEGER NOT NULL,
+    currency TEXT AS Currency NOT NULL,
+    category TEXT AS Category NOT NULL,
+    spent_on TEXT AS LocalDate NOT NULL,
+    note TEXT,
+    is_deleted INTEGER AS Boolean NOT NULL,
+    updated_at INTEGER AS Instant NOT NULL,
+    updated_by TEXT NOT NULL
+);
+
+selectById:
+SELECT * FROM expense WHERE id = :id;
+
+insertOrReplace:
+INSERT OR REPLACE INTO expense VALUES ?;
+
+updateContent:
+UPDATE expense
+SET title = :title,
+    amount_minor = :amountMinor,
+    currency = :currency,
+    category = :category,
+    spent_on = :spentOn,
+    note = :note,
+    receipt_file = :receiptFile,
+    updated_at = :updatedAt,
+    updated_by = :updatedBy,
+    local_rev = local_rev + 1
+WHERE id = :id;
+
+markDeleted:
+UPDATE expense
+SET is_deleted = 1, updated_at = :updatedAt, updated_by = :updatedBy, local_rev = local_rev + 1
+WHERE id = :id;
+
+setServerVersion:
+UPDATE expense SET server_version = :version WHERE id = :id;
+
+forgetServerVersions:
+UPDATE expense SET server_version = NULL;
+
+purge:
+DELETE FROM expense WHERE id = :id;
+
+selectBase:
+SELECT * FROM expense_base WHERE id = :id;
+
+upsertBase:
+INSERT OR REPLACE INTO expense_base VALUES ?;
+
+deleteBase:
+DELETE FROM expense_base WHERE id = :id;
+
+deleteAllBases:
+DELETE FROM expense_base;

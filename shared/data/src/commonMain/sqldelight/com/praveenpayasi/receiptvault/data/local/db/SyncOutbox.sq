@@ -1,0 +1,34 @@
+-- Sync queue (transactional outbox). One row per expense: repeated offline edits coalesce
+-- into a single pending push of the latest state.
+CREATE TABLE sync_outbox (
+    expense_id TEXT NOT NULL PRIMARY KEY,
+    enqueued_at INTEGER NOT NULL,
+    next_attempt_at INTEGER NOT NULL DEFAULT 0,
+    -- Set when the server rejected the payload; cleared by the next local edit.
+    last_error TEXT
+);
+
+enqueue:
+INSERT OR REPLACE INTO sync_outbox(expense_id, enqueued_at, next_attempt_at, last_error)
+VALUES (:expenseId, :enqueuedAt, 0, NULL);
+
+enqueueAll:
+INSERT OR REPLACE INTO sync_outbox(expense_id, enqueued_at, next_attempt_at, last_error)
+SELECT id, :enqueuedAt, 0, NULL FROM expense;
+
+selectDue:
+SELECT * FROM sync_outbox WHERE next_attempt_at <= :now ORDER BY enqueued_at LIMIT :limit;
+
+isQueued:
+SELECT COUNT(*) FROM sync_outbox WHERE expense_id = :expenseId;
+
+countPending:
+SELECT COUNT(*) FROM sync_outbox WHERE last_error IS NULL;
+
+remove:
+DELETE FROM sync_outbox WHERE expense_id = :expenseId;
+
+markRejected:
+UPDATE sync_outbox
+SET next_attempt_at = :nextAttemptAt, last_error = :error
+WHERE expense_id = :expenseId;

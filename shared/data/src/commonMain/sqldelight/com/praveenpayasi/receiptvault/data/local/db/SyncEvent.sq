@@ -1,0 +1,23 @@
+import com.praveenpayasi.receiptvault.domain.sync.SyncEventKind;
+import kotlin.time.Instant;
+
+-- Sync activity log shown on the Sync & Settings screen (bounded to the latest entries).
+CREATE TABLE sync_event (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    occurred_at INTEGER AS Instant NOT NULL,
+    kind TEXT AS SyncEventKind NOT NULL,
+    message TEXT NOT NULL,
+    expense_id TEXT
+);
+
+insert:
+INSERT INTO sync_event(occurred_at, kind, message, expense_id) VALUES (:occurredAt, :kind, :message, :expenseId);
+
+selectRecent:
+SELECT * FROM sync_event ORDER BY id DESC LIMIT :limit;
+
+trimTo:
+DELETE FROM sync_event WHERE id NOT IN (SELECT id FROM sync_event ORDER BY id DESC LIMIT :keep);
+
+clear:
+DELETE FROM sync_event;
