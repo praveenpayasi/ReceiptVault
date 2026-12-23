@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A receipt with a check mark: "receipts, safely kept". Safe zone is the centre 66dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,28H70A4,4 0,0 1,74 32V80L69.33,76.5L64.67,80L60,76.5L55.33,80L50.67,76.5L46,80L41.33,76.5L36.67,80L34,78V32A4,4 0,0 1,38 28Z" />
+    <path
+        android:fillColor="#00695C"
+        android:pathData="M41,37H67V41H41ZM41,46H67V50H41ZM41,55H56V59H41Z" />
+    <path
+        android:fillColor="#FFB960"
+        android:pathData="M58.5,66.5L62.5,70.5L70.5,62.5L73.3,65.3L62.5,76.1L55.7,69.3Z" />
+</vector>

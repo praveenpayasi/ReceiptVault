@@ -37,4 +37,5 @@ include(":shared:data")
 include(":shared:ui")
 
 // Platform apps & backend
+include(":androidApp")
 include(":server")

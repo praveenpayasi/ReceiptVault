@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReceiptVault</string>
+
+    <!-- Native Sync & Settings screen -->
+    <string name="settings_title">Sync &amp; settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_section_sync">Sync</string>
+    <string name="settings_sync_now">Sync now</string>
+    <string name="settings_pending">Pending changes</string>
+    <string name="settings_server">Sync server</string>
+    <string name="settings_server_hint">http://127.0.0.1:8080 (adb reverse) or your computer\'s LAN IP</string>
+    <string name="settings_server_save">Save</string>
+    <string name="settings_device">This device</string>
+    <string name="settings_section_background">Background sync</string>
+    <string name="settings_background_title">Sync in the background</string>
+    <string name="settings_section_security">Security</string>
+    <string name="settings_lock_title">Require %1$s to open</string>
+    <string name="settings_lock_setup">Set up screen lock</string>
+    <string name="settings_section_preferences">Preferences</string>
+    <string name="settings_home_currency">Home currency</string>
+    <string name="settings_section_activity">Sync activity</string>
+    <string name="settings_activity_empty">No sync activity yet.</string>
+    <string name="settings_activity_clear">Clear</string>
+</resources>
