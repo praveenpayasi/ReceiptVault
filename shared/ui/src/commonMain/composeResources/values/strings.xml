@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ReceiptVault</string>
+
+    <!-- Actions -->
+    <string name="action_add_expense">Add expense</string>
+    <string name="action_search">Search expenses</string>
+    <string name="action_settings">Sync and settings</string>
+    <string name="action_back">Back</string>
+    <string name="action_save">Save expense</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_delete_expense">Delete expense</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="action_scan_receipt">Scan receipt</string>
+    <string name="action_rescan">Rescan</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <string name="action_clear_search">Clear search</string>
+    <string name="action_previous_month">Previous month</string>
+    <string name="action_next_month">Next month</string>
+    <string name="action_pick_date">Pick a date</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_spent_in">Spent in %1$s</string>
+    <plurals name="dashboard_expense_count">
+        <item quantity="one">%1$d expense</item>
+        <item quantity="other">%1$d expenses</item>
+    </plurals>
+    <string name="dashboard_other_currencies">Also %1$s (kept in original currency)</string>
+    <string name="dashboard_by_category">Where it went</string>
+    <string name="dashboard_expenses_header">Expenses</string>
+    <string name="dashboard_empty_title">No expenses this month</string>
+    <string name="dashboard_empty_body">Tap “Add expense” to capture your first receipt. Everything works offline.</string>
+
+    <!-- Sync badge -->
+    <string name="sync_synced">Synced</string>
+    <string name="sync_syncing">Syncing…</string>
+    <string name="sync_error">Sync issue</string>
+    <plurals name="sync_pending">
+        <item quantity="one">%1$d pending</item>
+        <item quantity="other">%1$d pending</item>
+    </plurals>
+    <plurals name="sync_offline_pending">
+        <item quantity="one">Offline · %1$d pending</item>
+        <item quantity="other">Offline · %1$d pending</item>
+    </plurals>
+    <string name="sync_offline">Offline</string>
+    <string name="expense_sync_pending">Pending sync</string>
+    <string name="expense_has_receipt">Receipt attached</string>
+
+    <!-- Editor -->
+    <string name="editor_title_new">New expense</string>
+    <string name="editor_title_edit">Edit expense</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_currency">Currency</string>
+    <string name="field_title">Merchant or description</string>
+    <string name="field_category">Category</string>
+    <string name="field_date">Date</string>
+    <string name="field_note">Note (optional)</string>
+    <string name="field_note_counter">%1$d / %2$d</string>
+    <string name="amount_reads_as">Reads as %1$s</string>
+    <string name="receipt_section">Receipt</string>
+    <string name="receipt_hint">Scan a paper receipt or pick a photo. Images stay on this device.</string>
+    <string name="receipt_scanning">Opening scanner…</string>
+    <string name="receipt_image_description">Scanned receipt</string>
+    <string name="delete_confirm_title">Delete this expense?</string>
+    <string name="delete_confirm_body">It will also be removed from your other devices after the next sync.</string>
+
+    <!-- Validation -->
+    <string name="error_title_required">Enter a merchant or description</string>
+    <string name="error_title_too_long">Keep it under %1$d characters</string>
+    <string name="error_amount_empty">Enter an amount</string>
+    <string name="error_amount_invalid">That doesn’t look like an amount</string>
+    <string name="error_amount_decimals">Too many decimal places for %1$s</string>
+    <string name="error_amount_negative">Amount can’t be negative</string>
+    <string name="error_amount_too_large">That amount is unusually large</string>
+    <string name="error_amount_not_positive">Amount must be more than zero</string>
+    <string name="error_category_required">Pick a category</string>
+    <string name="error_date_future">Date can’t be in the future</string>
+    <string name="error_date_old">Date is too far in the past</string>
+    <string name="error_note_too_long">Keep the note under %1$d characters</string>
+    <string name="message_scan_failed">Couldn’t scan the receipt: %1$s</string>
+    <string name="message_save_failed">Couldn’t save the expense. Please try again.</string>
+    <string name="message_delete_failed">Couldn’t delete the expense. Please try again.</string>
+    <string name="message_not_found">This expense no longer exists.</string>
+
+    <!-- Search -->
+    <string name="search_placeholder">Search merchant or note</string>
+    <string name="range_this_month">Month</string>
+    <string name="range_30_days">30 days</string>
+    <string name="range_this_year">Year</string>
+    <string name="range_all_time">All time</string>
+    <plurals name="search_results">
+        <item quantity="one">%1$d result</item>
+        <item quantity="other">%1$d results</item>
+    </plurals>
+    <string name="search_empty_title">No matching expenses</string>
+    <string name="search_empty_body">Try another word, category or date range.</string>
+
+    <!-- Lock -->
+    <string name="lock_title">ReceiptVault is locked</string>
+    <string name="lock_body">Use %1$s to open your receipts.</string>
+
+    <!-- Categories -->
+    <string name="category_food">Food &amp; dining</string>
+    <string name="category_groceries">Groceries</string>
+    <string name="category_transport">Transport</string>
+    <string name="category_shopping">Shopping</string>
+    <string name="category_bills">Bills</string>
+    <string name="category_travel">Travel</string>
+    <string name="category_health">Health</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_other">Other</string>
+</resources>

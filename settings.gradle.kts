@@ -34,6 +34,7 @@ dependencyResolutionManagement {
 include(":shared:domain")
 include(":shared:protocol")
 include(":shared:data")
+include(":shared:ui")
 
 // Platform apps & backend
 include(":server")
