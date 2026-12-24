@@ -1,0 +1,11 @@
+# Both devices converge: B's title, A's amount, and B's newer category (last writer wins).
+appId: ${APP_ID}
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Team dinner at Truffles"
+    timeout: 30000
+- assertVisible: ".*950.00"
+- assertVisible: "Travel.*"
+- assertNotVisible: "Dinner at Truffles"
+- takeScreenshot: merged_dashboard

@@ -1,0 +1,9 @@
+# Device B starts empty and receives the expense on its first pull.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Dinner at Truffles"
+    timeout: 30000
+- assertVisible: ".*800.00"

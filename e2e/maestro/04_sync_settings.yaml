@@ -1,0 +1,31 @@
+# The native Sync & Settings screen (Jetpack Compose on Android, SwiftUI on iOS) on the shared ViewModel.
+appId: ${APP_ID}
+env:
+  SERVER_URL: http://127.0.0.1:8080
+name: Sync and settings
+tags:
+  - smoke
+---
+- runScript:
+    file: scripts/reset_server.js
+    env:
+      SERVER_URL: ${SERVER_URL}
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "No expenses this month"
+    timeout: 20000
+- tapOn:
+    id: "action_settings"
+- extendedWaitUntil:
+    visible: "Sync & [Ss]ettings"
+    timeout: 10000
+- tapOn: "Sync now"
+- extendedWaitUntil:
+    visible: "Up to date"
+    timeout: 20000
+- assertVisible: "Pending changes.*"
+- takeScreenshot: native_settings
+- tapOn: "Back"
+- assertVisible:
+    id: "sync_chip"

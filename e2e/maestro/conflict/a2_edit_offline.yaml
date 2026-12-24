@@ -1,0 +1,17 @@
+# Server is down: device A changes amount and category. The edit is saved locally and queued.
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: "Dinner at Truffles"
+- tapOn:
+    id: "category_ENTERTAINMENT"
+- tapOn:
+    id: "field_amount"
+- eraseText: 12
+- inputText: "950"
+- tapOn:
+    id: "action_save"
+- extendedWaitUntil:
+    visible: "Offline.*pending"
+    timeout: 30000
+- takeScreenshot: a_offline_pending

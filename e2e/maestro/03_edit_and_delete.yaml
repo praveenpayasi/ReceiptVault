@@ -1,0 +1,45 @@
+# Edit an expense (amount re-validated and re-formatted), then delete it with confirmation.
+appId: ${APP_ID}
+env:
+  SERVER_URL: http://127.0.0.1:8080
+name: Edit and delete
+tags:
+  - smoke
+---
+- runScript:
+    file: scripts/reset_server.js
+    env:
+      SERVER_URL: ${SERVER_URL}
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "No expenses this month"
+    timeout: 20000
+- runFlow:
+    file: subflows/add_expense.yaml
+    env:
+      AMOUNT: "650"
+      TITLE: "Coffee beans"
+      CATEGORY: "GROCERIES"
+- tapOn: "Coffee beans"
+- assertVisible: "Edit expense"
+- tapOn:
+    id: "field_amount"
+- eraseText: 12
+- inputText: "700"
+- assertVisible: "Reads as .*700.00"
+- tapOn:
+    id: "action_save"
+- extendedWaitUntil:
+    visible: ".*700.00"
+    timeout: 10000
+- tapOn: "Coffee beans"
+- tapOn:
+    id: "action_delete"
+- assertVisible: "Delete this expense?"
+- takeScreenshot: delete_confirmation
+# Dialogs live in their own window on Android, so the button is matched by its exact label.
+- tapOn: "Delete"
+- extendedWaitUntil:
+    visible: "No expenses this month"
+    timeout: 10000

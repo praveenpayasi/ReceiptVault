@@ -1,0 +1,12 @@
+# Opens the native Sync & Settings screen and forces a sync.
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn:
+    id: "action_settings"
+- tapOn: "Sync now"
+- extendedWaitUntil:
+    visible: "Up to date"
+    timeout: 30000
+- takeScreenshot: settings_after_sync
+- tapOn: "Back"

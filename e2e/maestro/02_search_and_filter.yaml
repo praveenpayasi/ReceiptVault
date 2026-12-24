@@ -1,0 +1,58 @@
+# Debounced full-text search combined with category filters, against the local database.
+appId: ${APP_ID}
+env:
+  SERVER_URL: http://127.0.0.1:8080
+name: Search and filter
+tags:
+  - smoke
+---
+- runScript:
+    file: scripts/reset_server.js
+    env:
+      SERVER_URL: ${SERVER_URL}
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "No expenses this month"
+    timeout: 20000
+- runFlow:
+    file: subflows/add_expense.yaml
+    env:
+      AMOUNT: "450"
+      TITLE: "Uber to airport"
+      CATEGORY: "TRANSPORT"
+- runFlow:
+    file: subflows/add_expense.yaml
+    env:
+      AMOUNT: "1299.99"
+      TITLE: "Uber Eats dinner"
+      CATEGORY: "FOOD"
+- runFlow:
+    file: subflows/add_expense.yaml
+    env:
+      AMOUNT: "2380"
+      TITLE: "Weekly groceries"
+      CATEGORY: "GROCERIES"
+- assertVisible: "3 expenses"
+- takeScreenshot: dashboard_three_expenses
+- tapOn:
+    id: "action_search"
+- inputText: "uber"
+- extendedWaitUntil:
+    visible: "2 results.*"
+    timeout: 5000
+- tapOn:
+    id: "filter_TRANSPORT"
+- extendedWaitUntil:
+    visible: "1 result · .*450.00"
+    timeout: 5000
+- assertVisible: "Uber to airport"
+- assertNotVisible: "Uber Eats dinner"
+- takeScreenshot: search_filtered
+- tapOn: "Clear filters"
+- extendedWaitUntil:
+    visible: "3 results.*"
+    timeout: 5000
+- tapOn:
+    id: "action_back"
+- assertVisible: "3 expenses"

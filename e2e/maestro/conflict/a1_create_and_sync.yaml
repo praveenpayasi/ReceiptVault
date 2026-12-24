@@ -1,0 +1,17 @@
+# Device A creates an expense while online; it reaches the server.
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "No expenses this month"
+    timeout: 20000
+- runFlow:
+    file: ../subflows/add_expense.yaml
+    env:
+      AMOUNT: "800"
+      TITLE: "Dinner at Truffles"
+      CATEGORY: "FOOD"
+- extendedWaitUntil:
+    visible: "Synced"
+    timeout: 20000

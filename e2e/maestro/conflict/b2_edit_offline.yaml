@@ -1,0 +1,16 @@
+# Still offline, a minute later: device B renames the expense and picks a different category.
+appId: ${APP_ID}
+---
+- launchApp
+- tapOn: "Dinner at Truffles"
+- tapOn:
+    id: "category_TRAVEL"
+- tapOn:
+    id: "field_title"
+- eraseText: 30
+- inputText: "Team dinner at Truffles"
+- tapOn:
+    id: "action_save"
+- extendedWaitUntil:
+    visible: "Offline.*pending"
+    timeout: 30000

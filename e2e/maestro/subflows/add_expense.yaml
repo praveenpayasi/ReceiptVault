@@ -1,0 +1,18 @@
+# Adds one expense from the dashboard. Env: AMOUNT, TITLE, CATEGORY (enum name, e.g. FOOD).
+appId: ${APP_ID}
+---
+- tapOn:
+    id: "action_add_expense"
+- tapOn:
+    id: "field_amount"
+- inputText: ${AMOUNT}
+- tapOn:
+    id: "field_title"
+- inputText: ${TITLE}
+- tapOn:
+    id: "category_${CATEGORY}"
+- tapOn:
+    id: "action_save"
+- extendedWaitUntil:
+    visible: ${TITLE}
+    timeout: 10000

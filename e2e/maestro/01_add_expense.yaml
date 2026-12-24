@@ -1,0 +1,44 @@
+# Capture an expense offline-first and see it on the dashboard immediately.
+appId: ${APP_ID}
+env:
+  SERVER_URL: http://127.0.0.1:8080
+name: Add expense
+tags:
+  - smoke
+---
+- runScript:
+    file: scripts/reset_server.js
+    env:
+      SERVER_URL: ${SERVER_URL}
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "No expenses this month"
+    timeout: 20000
+- tapOn:
+    id: "action_add_expense"
+- assertVisible: "New expense"
+# Validation runs before anything is saved.
+- tapOn:
+    id: "action_save"
+- assertVisible: "Enter a merchant or description"
+- assertVisible: "Pick a category"
+- tapOn:
+    id: "field_amount"
+- inputText: "1234.5"
+- assertVisible: "Reads as .*1,234.50"
+- tapOn:
+    id: "field_title"
+- inputText: "Team lunch at Toit"
+- tapOn: "New expense"
+- tapOn:
+    id: "category_FOOD"
+- takeScreenshot: add_expense_form
+- tapOn:
+    id: "action_save"
+- extendedWaitUntil:
+    visible: "Team lunch at Toit"
+    timeout: 10000
+- assertVisible: ".*1,234.50"
+- assertVisible: "1 expense"
+- takeScreenshot: dashboard_one_expense
