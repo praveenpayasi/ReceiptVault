@@ -220,6 +220,28 @@ plugin("org.jetbrains.kotlinx.kover:0.9.11")
 ktlint("io.github.ktlint.core:ktlint-cli:2.0.0") + ("io.nlopez.compose.rules:ktlint:0.7.0")
 ```
 
+## Tests and coverage
+
+| Suite | Where it runs | Tests |
+| --- | --- | --- |
+| Shared unit + ViewModel tests | JVM | 107 |
+| Same shared tests | Android host (JVM with the Android library) | 96 |
+| Same shared tests | iOS Simulator (Kotlin/Native) | 96 |
+| Compose UI tests | JVM (`runComposeUiTest`) | 4 of the above |
+| Maestro smoke flows | Android phone and iOS Simulator | 4 flows × 2 platforms |
+| Cross-device conflict scenario | Android phone + iOS Simulator | 1 scenario |
+
+Coverage from Kover (JVM + Android host tests, generated code excluded):
+
+| Line | Method | Class | Branch |
+| --- | --- | --- | --- |
+| 85.0% | 81.6% | 85.2% | 54.5% |
+
+Per module and per package numbers are in [docs/coverage.md](docs/coverage.md). Run
+`./gradlew koverHtmlReport` and open `build/reports/kover/html/index.html`. Composables
+such as navigation are mostly covered by the Maestro flows, which Kover cannot measure, and
+Kover cannot measure Kotlin/Native code either. CI uploads the HTML report on every run.
+
 ## Run it locally
 
 Requirements: JDK 21, Android Studio (Android SDK 37.2), Xcode 26 for iOS, and
