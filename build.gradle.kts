@@ -10,6 +10,26 @@ plugins {
     alias(libs.plugins.kover)
 }
 
+// One merged report: ./gradlew koverHtmlReport (JVM and Android host tests; Kover cannot measure Kotlin/Native).
+dependencies {
+    kover(projects.shared.domain)
+    kover(projects.shared.protocol)
+    kover(projects.shared.data)
+    kover(projects.shared.ui)
+    kover(projects.server)
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Generated code: SQLDelight queries and Compose resource accessors.
+                packages("com.praveenpayasi.receiptvault.data.local.db", "com.praveenpayasi.receiptvault.ui.resources")
+            }
+        }
+    }
+}
+
 // ktlint runs in its own JVM because it ships a different Kotlin compiler than this build uses.
 val ktlint: Configuration by configurations.creating
 
