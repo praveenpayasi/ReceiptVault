@@ -1,9 +1,17 @@
 name: CI
 
+# README and docs changes don't need a build, and the macOS job often waits for a free runner.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
